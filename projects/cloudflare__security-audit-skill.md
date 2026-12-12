@@ -67,21 +67,27 @@
 | 替代品对比 | 1/2 | 隐含对比 SAST，但未显式列差异 |
 | **合计** | **18/20** | |
 
-## 我能贡献什么（候选，未提交）
+## 已提交的贡献（真实）
 
-诚实说明：以下是**读代码/文档后发现的可能改进点**，需先在本地真实运行复现后才能立项。
+这次不是「候选」，是本地 clone + 真实运行 + 复现 + 修复 + 提交：
 
-- [ ] issue：Windows 下的脚本兼容性（脚本以 `.cjs` + bash 为主，PowerShell 用户的上手成本未覆盖）
-- [ ] PR：为 `bench/audit-variants` 增加一类攻击变体或一个最小复现用例
-- [ ] docs：补一个 GitHub Code Scanning 直接吃 SARIF 的端到端示例
+- [x] issue [#199](https://github.com/cloudflare/security-audit-skill/issues/199)：Windows 上 `--fetch-sources` 无法解包 tar 类归档（GNU tar 把盘符当远程主机）
+- [x] PR [#200](https://github.com/cloudflare/security-audit-skill/pull/200)：改用 `cwd` + 相对路径调 tar；Windows 本地 deps 套件 15/15 通过
+
+真实运行发现（比 README 更有信息量）：
+
+- Windows 上 `diff-review` + `unit-review` 测试 **216 通过 / 14 失败**，`deps` 套件 14/15——这正是上游 `tests.yml` 跳过 Windows 的原因
+- `delegate/run-agents.cjs:262` 硬编码 `/bin/sh`，Windows 上 `--harness command` 直接 `ENOENT`（`status=null`）——另一个未修的真实 bug
+- 上游维护已停摆：42 天 0 合并、95 个 PR 积压；社区 hard-fork 到 XuanJian 并在用 absorption ledger 吸收
 
 ## 复现记录
 
 ```
-状态：未本地运行
-原因：当前环境无法直连 github.com 拉取仓库（仅 api.github.com 可达）
-依据：仓库 README、文件树（bench/ 评测集、.github/workflows/tests.yml）、
-      2026-12-13 Trending 数据（+1,418，总 86,054）
-下一步：网络可用时 clone 到 ~/src，按 README 安装到某个 harness 实跑一次，
-        再决定 issue/PR。
+状态：已在本地真实运行（Windows 10.0.26300, Node v20.18.0, GNU tar 1.34）
+- deps 套件（修复前）：14/15，失败项 = a .gem archive is unpacked from its inner data.tar.gz
+- deps 套件（修复后）：15/15
+- diff-review + unit-review：216 pass / 14 fail（POSIX 路径假设，未修）
+- run-agents --harness command：/bin/sh ENOENT（未修，见 issue 候选）
+产物：issues-drafts/cloudflare__security-audit-skill.md
 ```
+

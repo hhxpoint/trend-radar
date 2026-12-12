@@ -27,3 +27,4 @@
 
 | 仓库 | 类型 | 标题 | 状态 | 链接 |
 | --- | --- | --- | --- | --- |
+| cloudflare/security-audit-skill | bug | --fetch-sources 无法在 Windows 解包 tar 类归档 | submitted | [#199](https://github.com/cloudflare/security-audit-skill/issues/199) · [#200](https://github.com/cloudflare/security-audit-skill/pull/200) |
