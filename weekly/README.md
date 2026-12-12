@@ -6,3 +6,4 @@
 
 | 周 | 主题 | 精读项目 |
 | --- | --- | --- |
+| 2026-W50 | AI agent 的两条高星路径：方法论即产品 / 上下文即瓶颈 | [security-audit-skill](../projects/cloudflare__security-audit-skill.md)、[context-mode](../projects/mksglu__context-mode.md) |
