@@ -15,7 +15,19 @@
       "url": "https://github.com/mksglu/context-mode",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "quiet",
+        "mergeLagDays": null,
+        "pushLagDays": 0,
+        "openPulls": 0,
+        "lastMergedAt": null,
+        "pushedAt": "2026-12-12T17:44:09Z",
+        "flags": [],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "zed-industries/gpui",
@@ -27,7 +39,19 @@
       "url": "https://github.com/zed-industries/gpui",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "active",
+        "mergeLagDays": 0,
+        "pushLagDays": 0,
+        "openPulls": 40,
+        "lastMergedAt": "2026-12-12T13:39:24Z",
+        "pushedAt": "2026-12-12T15:36:17Z",
+        "flags": [],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "langbot-app/LangBot",
@@ -39,7 +63,19 @@
       "url": "https://github.com/langbot-app/LangBot",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "active",
+        "mergeLagDays": 0,
+        "pushLagDays": 0,
+        "openPulls": 26,
+        "lastMergedAt": "2026-12-12T17:54:16Z",
+        "pushedAt": "2026-12-12T17:54:15Z",
+        "flags": [],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "BaaRai/ARTEX",
@@ -51,7 +87,19 @@
       "url": "https://github.com/BaaRai/ARTEX",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "active",
+        "mergeLagDays": 0,
+        "pushLagDays": 0,
+        "openPulls": 109,
+        "lastMergedAt": "2026-12-12T13:28:35Z",
+        "pushedAt": "2026-12-12T13:28:35Z",
+        "flags": [],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
@@ -63,7 +111,19 @@
       "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "active",
+        "mergeLagDays": 0,
+        "pushLagDays": 0,
+        "openPulls": 116,
+        "lastMergedAt": "2026-12-12T17:11:17Z",
+        "pushedAt": "2026-12-12T17:11:16Z",
+        "flags": [],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "cloudflare/security-audit-skill",
@@ -75,7 +135,19 @@
       "url": "https://github.com/cloudflare/security-audit-skill",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "active",
+        "mergeLagDays": 2,
+        "pushLagDays": 2,
+        "openPulls": 100,
+        "lastMergedAt": "2026-12-09T20:51:47Z",
+        "pushedAt": "2026-12-09T20:51:48Z",
+        "flags": [],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "koala73/worldmonitor",
@@ -87,7 +159,19 @@
       "url": "https://github.com/koala73/worldmonitor",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "active",
+        "mergeLagDays": 0,
+        "pushLagDays": 0,
+        "openPulls": 97,
+        "lastMergedAt": "2026-12-12T17:45:01Z",
+        "pushedAt": "2026-12-12T17:45:06Z",
+        "flags": [],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "CopilotKit/OpenBot",
@@ -99,7 +183,19 @@
       "url": "https://github.com/CopilotKit/OpenBot",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "active",
+        "mergeLagDays": 0,
+        "pushLagDays": 0,
+        "openPulls": 210,
+        "lastMergedAt": "2026-12-12T17:38:58Z",
+        "pushedAt": "2026-12-12T17:52:37Z",
+        "flags": [],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "NousResearch/hermes-agent",
@@ -111,7 +207,21 @@
       "url": "https://github.com/NousResearch/hermes-agent",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "flooded",
+        "mergeLagDays": 0,
+        "pushLagDays": 0,
+        "openPulls": 34617,
+        "lastMergedAt": "2026-12-12T17:51:53Z",
+        "pushedAt": "2026-12-12T17:51:55Z",
+        "flags": [
+          "flooded"
+        ],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "DietrichGebert/ponytail",
@@ -123,7 +233,19 @@
       "url": "https://github.com/DietrichGebert/ponytail",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "active",
+        "mergeLagDays": 0,
+        "pushLagDays": 0,
+        "openPulls": 197,
+        "lastMergedAt": "2026-12-12T04:18:18Z",
+        "pushedAt": "2026-12-12T04:18:38Z",
+        "flags": [],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "weave-os/router",
@@ -135,7 +257,19 @@
       "url": "https://github.com/weave-os/router",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "active",
+        "mergeLagDays": 0,
+        "pushLagDays": 0,
+        "openPulls": 467,
+        "lastMergedAt": "2026-12-12T07:30:13Z",
+        "pushedAt": "2026-12-12T07:30:13Z",
+        "flags": [],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "twobirdsfly/Hentai-Park",
@@ -147,7 +281,19 @@
       "url": "https://github.com/twobirdsfly/Hentai-Park",
       "topics": [],
       "createdAt": null,
-      "pushedAt": null
+      "pushedAt": null,
+      "health": {
+        "level": "active",
+        "mergeLagDays": 0,
+        "pushLagDays": 0,
+        "openPulls": 3,
+        "lastMergedAt": "2026-12-12T08:08:59Z",
+        "pushedAt": "2026-12-12T16:33:13Z",
+        "flags": [],
+        "archived": false,
+        "movedTo": null,
+        "error": null
+      }
     },
     {
       "fullName": "genspark-ai/genoffice",
@@ -485,5 +631,8 @@
       "createdAt": null,
       "pushedAt": null
     }
-  ]
+  ],
+  "schemaVersion": 1,
+  "sources": [],
+  "healthUpdatedAt": "2026-12-12T17:54:49.007Z"
 }

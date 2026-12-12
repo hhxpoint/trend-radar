@@ -1,0 +1,19 @@
+{
+  "name": "trend-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily GitHub trending radar: scoring, snapshots, and maintenance-health signals",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch-trending.mjs",
+    "fetch:search": "node scripts/fetch-trending.mjs --source=search",
+    "enrich": "node scripts/enrich-health.mjs",
+    "report": "node scripts/generate-report.mjs",
+    "daily": "node scripts/fetch-trending.mjs || node scripts/fetch-trending.mjs --source=search",
+    "test": "node --test tests/",
+    "check": "node scripts/check-syntax.mjs"
+  }
+}

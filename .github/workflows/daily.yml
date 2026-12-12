@@ -2,11 +2,12 @@ name: daily-trend-radar
 
 on:
   schedule:
-    - cron: '17 0 * * *' # 00:17 UTC = 08:17 Asia/Shanghai
+    - cron: '17 0 * * *' # 08:17 Asia/Shanghai
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: daily-radar
@@ -15,10 +16,10 @@ concurrency:
 jobs:
   radar:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
 
@@ -26,8 +27,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          SOURCE=trending node scripts/fetch-trending.mjs \
-            || SOURCE=search node scripts/fetch-trending.mjs
+          node scripts/fetch-trending.mjs \
+            || node scripts/fetch-trending.mjs --source=search
+
+      - name: Enrich maintenance health
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEALTH_TOP: '12'
+        run: node scripts/enrich-health.mjs
 
       - name: Generate report
         run: node scripts/generate-report.mjs
@@ -42,4 +49,18 @@ jobs:
           else
             git commit -m "chore: daily radar $(date -u +%F)"
             git push
+          fi
+
+      - name: Open or update failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="[radar] daily run failed"
+          body="Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
           fi

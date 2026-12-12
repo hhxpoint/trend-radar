@@ -1,5 +1,7 @@
 # 趋势雷达 · trend-radar
 
+[![ci](https://github.com/hhxpoint/trend-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/hhxpoint/trend-radar/actions/workflows/ci.yml)
+
 > 每天扫描 GitHub 热榜，记录「什么在火、为什么火」，并把精读所得转化为真实贡献与自己的项目。
 
 ## 这是什么
@@ -17,10 +19,13 @@
 ```
 采集 Trending（失败自动回退到 Search API）
   → 去重 / 赛道分类 / 热度评分
+  → 补维护健康度（Top 12：最近合并 / 开放 PR / 最近推送）
   → 生成 daily/YYYY-MM-DD.md
   → 更新 star 快照，供次日计算真实日增
   → 自动提交回本仓库
 ```
+
+失败时自动创建/更新 `[radar] daily run failed` issue，避免静默停摆。
 
 ## 目录
 
@@ -31,8 +36,9 @@
 | `projects/` | 单个项目的「精华卡」：机制、亮点、坑、可贡献点 |
 | `issues-drafts/` | 真实使用后整理的 issue/PR 草稿（人工核实后提交） |
 | `ideas/` | 从精读提炼的产品灵感池 |
-| `docs/` | 方法论与模板 |
-| `scripts/` | 采集与报告脚本（零依赖 Node 20+） |
+| `docs/` | 方法论、[数据契约](docs/DATA-SCHEMA.md)与模板 |
+| `scripts/` | 采集、健康度增强与报告脚本（零依赖 Node 20+） |
+| `tests/` | `node --test` 单元测试（解析、评分、HTTP、健康度、报告） |
 | `data/` | 原始数据与 star 快照 |
 
 ## 热度分怎么算
@@ -52,14 +58,24 @@
 ## 本地运行
 
 ```bash
-# 抓榜（需要能访问 github.com）
-SOURCE=trending node scripts/fetch-trending.mjs
-
-# 仅 API 可达时（如受限网络）
-GITHUB_TOKEN=$(gh auth token) SOURCE=search node scripts/fetch-trending.mjs
-
-node scripts/generate-report.mjs
+npm run fetch            # 抓 Trending（需要能访问 github.com）
+npm run fetch:search     # 仅 API 可达时兜底（需 GITHUB_TOKEN）
+npm run enrich           # 补维护健康度（需 GITHUB_TOKEN）
+npm run report           # 生成日报与快照
+npm test                 # 32+ 个单元测试
+npm run check            # 全量语法检查
 ```
+
+零运行时依赖，无需 `npm install`。CI 在 Ubuntu 与 Windows 上跑 Node 20/22 四个组合。
+
+## 质量门禁
+
+- **数据契约**：raw JSON 写入前、报告读取前都过 `assertPayload()`（见 [docs/DATA-SCHEMA.md](docs/DATA-SCHEMA.md)）
+- **测试**：`node --test` 覆盖 HTML 解析、评分、HTTP 重试/限流、健康度判定、报告渲染
+- **健壮性**：HTTP 429/5xx 退避重试，429 遵循 `Retry-After`；单源失败只降级不中断
+- **时效**：超过 3 天的 star 快照不再冒充「昨日基准」
+- **可追溯**：`sources` 记录每个采集目标的成败，报告顶部显式提示数据源降级
+- **供应链**：Actions 全部按 commit SHA 固定
 
 ## License
 
