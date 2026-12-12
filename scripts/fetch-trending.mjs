@@ -42,6 +42,23 @@ function parseNum(s) {
   return Math.round(n);
 }
 
+// Trending 页里会出现赞助商等非仓库链接（如 /sponsors/xxx），必须跳过。
+const NON_REPO_OWNERS = new Set([
+  'sponsors', 'topics', 'collections', 'trending', 'features', 'marketplace',
+  'login', 'signup', 'about', 'pricing', 'settings', 'organizations', 'orgs',
+  'users', 'explore', 'apps', 'codespaces', 'security', 'enterprise',
+  'customer-stories', 'readme', 'site', 'contact', 'team', 'join', 'sessions',
+]);
+
+function pickRepoName(block) {
+  for (const m of block.matchAll(/href="\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)"/g)) {
+    const owner = m[1].split('/')[0];
+    if (NON_REPO_OWNERS.has(owner.toLowerCase())) continue;
+    return m[1];
+  }
+  return null;
+}
+
 async function fetchText(url, { accept = 'text/html' } = {}) {
   const res = await fetch(url, {
     headers: { 'User-Agent': UA, Accept: accept, 'Accept-Language': 'en-US,en;q=0.9' },
@@ -55,9 +72,8 @@ function parseTrendingHtml(html) {
   const chunks = html.split('<article class="Box-row"').slice(1);
   const repos = [];
   for (const c of chunks) {
-    const repoMatch = c.match(/href="\/([^/"\s]+\/[^/"\s]+)"/);
-    if (!repoMatch) continue;
-    const fullName = repoMatch[1];
+    const fullName = pickRepoName(c);
+    if (!fullName) continue;
     const descMatch = c.match(/<p[^>]*class="[^"]*col-9[^"]*"[^>]*>([\s\S]*?)<\/p>/);
     const langMatch = c.match(/itemprop="programmingLanguage">([^<]+)</);
     const todayMatch = c.match(/([\d,]+)\s+stars?\s+(?:today|this week)/);
